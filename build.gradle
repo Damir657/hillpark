@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.vaadin' version '24.8.4'
+}
+
+group = 'org.example'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "com.vaadin:vaadin-bom:24.8.4"
+    }
+}
+
+dependencies {
+    dependencies {
+        implementation 'com.vaadin:vaadin-spring-boot-starter'
+        implementation 'org.apache.poi:poi-ooxml:5.4.1'
+        implementation 'tech.tablesaw:tablesaw-core:0.44.4'
+        implementation 'com.github.haifengl:smile-core:3.0.2'
+        implementation 'com.google.ortools:ortools-java:9.15.6755'
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    }
+
+    springBoot {
+        mainClass = 'edu.uark.hillpark.Application'
+    }
+    tasks.named('test') {
+    useJUnitPlatform()
+}
+    }
+// HillPark doesn't use React; leaving it on breaks the production bundle
+vaadin {
+    reactEnable = false
+}

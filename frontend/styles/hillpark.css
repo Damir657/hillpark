@@ -1,0 +1,174 @@
+/* HillPark look: Arkansas Cardinal (#9D2235) for everything you can click, neutral grays instead of Lumo's blue tint. */
+
+/* ---------- light mode ---------- */
+:root {
+    --hp-cardinal: #9d2235;
+    --lumo-primary-color: #9d2235;
+    --lumo-primary-color-50pct: rgba(157, 34, 53, 0.5);
+    --lumo-primary-color-10pct: rgba(157, 34, 53, 0.1);
+    --lumo-primary-text-color: #9d2235;
+    --lumo-primary-contrast-color: #fff;
+
+    --lumo-header-text-color: #9d2235;
+    --lumo-body-text-color: rgba(28, 22, 24, 0.92);
+    --lumo-secondary-text-color: rgba(28, 22, 24, 0.68);
+    /* 0.62 keeps placeholders and helper text at 4.5:1 on white (0.5 was 3.4:1) */
+    --lumo-tertiary-text-color: rgba(28, 22, 24, 0.62);
+    --lumo-contrast: #1c1618;
+    --lumo-contrast-5pct: rgba(28, 22, 24, 0.05);
+    --lumo-contrast-10pct: rgba(28, 22, 24, 0.1);
+    --lumo-contrast-20pct: rgba(28, 22, 24, 0.2);
+    --lumo-contrast-30pct: rgba(28, 22, 24, 0.3);
+    --lumo-contrast-60pct: rgba(28, 22, 24, 0.6);
+    --lumo-contrast-90pct: rgba(28, 22, 24, 0.9);
+}
+
+/* ---------- dark mode: charcoal instead of navy, lighter cardinal so text stays readable ---------- */
+html[theme~="dark"] {
+    --lumo-base-color: #17151a;
+    /* a brighter cardinal for buttons, checked boxes and the tab underline, so they stand out on charcoal */
+    --lumo-primary-color: #c43a50;
+    --lumo-primary-color-50pct: rgba(214, 84, 104, 0.5);
+    --lumo-primary-color-10pct: rgba(214, 84, 104, 0.14);
+    --lumo-primary-text-color: #f0899a;
+    --lumo-primary-contrast-color: #fff;
+
+    --lumo-header-text-color: #f0899a;
+    --lumo-body-text-color: rgba(255, 248, 248, 0.9);
+    --lumo-secondary-text-color: rgba(255, 248, 248, 0.68);
+    --lumo-tertiary-text-color: rgba(255, 248, 248, 0.48);
+    --lumo-disabled-text-color: rgba(255, 248, 248, 0.3);
+    --lumo-contrast: #fff8f8;
+    --lumo-contrast-5pct: rgba(255, 248, 248, 0.05);
+    --lumo-contrast-10pct: rgba(255, 248, 248, 0.1);
+    --lumo-contrast-20pct: rgba(255, 248, 248, 0.2);
+    --lumo-contrast-30pct: rgba(255, 248, 248, 0.3);
+    --lumo-contrast-40pct: rgba(255, 248, 248, 0.4);
+    --lumo-contrast-50pct: rgba(255, 248, 248, 0.5);
+    --lumo-contrast-60pct: rgba(255, 248, 248, 0.6);
+    --lumo-contrast-70pct: rgba(255, 248, 248, 0.7);
+    --lumo-contrast-80pct: rgba(255, 248, 248, 0.8);
+    --lumo-contrast-90pct: rgba(255, 248, 248, 0.9);
+}
+
+body { background: var(--lumo-base-color); }
+
+/* the loading bar at the top while the server works (a search takes a few seconds) */
+.v-loading-indicator { background-color: var(--lumo-primary-color) !important; height: 3px !important; }
+
+/* ---------- header: logo, name and what the app does ---------- */
+.hp-header { gap: var(--lumo-space-m); padding-bottom: var(--lumo-space-xs); }
+.hp-logo { height: 56px; width: auto; flex: none; }
+.hp-title { margin: 0; font-size: var(--lumo-font-size-xxxl); line-height: 1.05; color: var(--lumo-primary-text-color); }
+.hp-tagline { display: block; margin-top: 2px; font-size: var(--lumo-font-size-s); color: var(--lumo-secondary-text-color); }
+
+/* ---------- the results: day tabs, the card, the week option ---------- */
+.hp-results { gap: var(--lumo-space-m); }
+
+/* the "today" card */
+.hp-today { border: 1px solid var(--lumo-contrast-10pct); border-radius: 16px; padding: var(--lumo-space-l); box-sizing: border-box;
+    gap: var(--lumo-space-s); animation: hp-in 0.25s ease-out; }
+@keyframes hp-in { from { opacity: 0; transform: translateY(6px); } }
+.hp-card-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--lumo-space-s); width: 100%; }
+.hp-label { font-size: var(--lumo-font-size-s); font-weight: 600; color: var(--lumo-secondary-text-color); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* the answer: a light verb and the lot (or the bus) in heavy type */
+.hp-today h2.hp-headline { margin: var(--lumo-space-xs) 0 0; font-size: var(--lumo-font-size-xxl); font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.01em; color: var(--lumo-body-text-color); }
+.hp-verb { font-weight: 500; color: var(--lumo-secondary-text-color); }
+
+/* the one time to act on, then the facts as chips */
+.hp-sub { font-size: var(--lumo-font-size-l); color: var(--lumo-secondary-text-color); }
+.hp-when { font-weight: 700; color: var(--lumo-primary-text-color); }
+.hp-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.hp-chips:empty { display: none; }
+.hp-chip { display: inline-flex; align-items: baseline; gap: 0.3em; padding: 3px 10px; border-radius: 999px;
+    background: var(--lumo-contrast-5pct); border: 1px solid var(--lumo-contrast-10pct);
+    font-size: var(--lumo-font-size-s); color: var(--lumo-secondary-text-color); }
+.hp-chip.is-warn { background: var(--lumo-primary-color-10pct); border-color: var(--lumo-primary-color-50pct); }
+
+/* the map's caption: each class with the number that matches its marker on the map */
+.hp-classes { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--lumo-font-size-s); color: var(--lumo-secondary-text-color); }
+.hp-class-stop { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.hp-num { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; border-radius: 5px; font-size: var(--lumo-font-size-xs);
+    font-weight: 700; background: #1d2430; color: #fff; }
+html[theme~="dark"] .hp-num { background: #f3eef0; color: #17151a; }
+.hp-time { font-weight: 700; color: var(--lumo-body-text-color); }
+
+/* top lots: one pill per lot, the chosen one filled in cardinal; they wrap instead of hiding off the edge */
+.hp-lots { display: flex; flex-wrap: wrap; gap: var(--lumo-space-s); max-width: 100%; padding: 2px; box-sizing: border-box; }
+.hp-lots vaadin-button { flex: 0 1 auto; max-width: 100%; border-radius: 999px; margin: 0; transition: background-color 0.15s, color 0.15s; }
+.hp-lots vaadin-button:not([theme~="primary"]) { border: 1px solid var(--lumo-primary-text-color); background: transparent; }
+.hp-lots vaadin-button:focus-visible,
+.hp-modes vaadin-button:focus-visible { outline: 2px solid var(--lumo-body-text-color); outline-offset: 2px; }
+
+/* Drive / Bus switch */
+.hp-modes { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--lumo-contrast-5pct); }
+.hp-modes vaadin-button { border-radius: 999px; margin: 0; }
+
+/* bus directions, one numbered step per line */
+.hp-steps { margin: 0; padding-left: 1.4em; }
+.hp-steps li { margin: 4px 0; }
+.hp-steps li::marker { color: var(--lumo-primary-text-color); font-weight: 700; }
+
+/* park & ride: a second plan, so a tinted box instead of a footnote */
+.hp-callout { margin: var(--lumo-space-xs) 0 0; padding: var(--lumo-space-s) var(--lumo-space-m); border-radius: 12px;
+    background: var(--lumo-primary-color-10pct); font-size: var(--lumo-font-size-s); }
+
+/* collapsible boxes: "Your schedule" and the week option as bordered boxes, "Why this lot?" and the week option quieter */
+vaadin-details { max-width: 100%; }
+vaadin-details-summary { white-space: normal; overflow-wrap: anywhere; line-height: var(--lumo-line-height-s); }
+.hp-box { border: 1px solid var(--lumo-contrast-10pct); border-radius: 16px; padding: var(--lumo-space-xs) var(--lumo-space-m); box-sizing: border-box; }
+.hp-minor vaadin-details-summary { font-size: var(--lumo-font-size-s); color: var(--lumo-secondary-text-color); }
+.hp-today > .hp-minor { margin: 0; border-top: 1px solid var(--lumo-contrast-10pct); padding-top: var(--lumo-space-xs); width: 100%; }
+.hp-setup { margin-top: var(--lumo-space-s); }
+.hp-setup > vaadin-details-summary { font-size: var(--lumo-font-size-l); font-weight: 700; color: var(--lumo-body-text-color); }
+
+/* ---------- the schedule form ---------- */
+.hp-intro { margin-top: 0; color: var(--lumo-secondary-text-color); }
+.hp-form-section { margin-bottom: var(--lumo-space-l); gap: var(--lumo-space-xs); }
+.hp-section { margin-bottom: var(--lumo-space-xs); color: var(--lumo-primary-text-color); }
+
+/* "Fill in from a screenshot": a quiet panel, not a drop zone */
+.hp-import { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: var(--lumo-space-s) var(--lumo-space-m);
+    background: var(--lumo-contrast-5pct); border-radius: 12px; margin-bottom: var(--lumo-space-s); box-sizing: border-box; width: 100%; }
+/* while a file is dragged over the page, the panel shows where to drop it */
+.hp-import.is-drag { outline: 2px dashed var(--lumo-primary-color); outline-offset: 2px; background: var(--lumo-primary-color-10pct); }
+.hp-hint { font-size: var(--lumo-font-size-s); color: var(--lumo-secondary-text-color); }
+.hp-ocr-status { font-size: var(--lumo-font-size-s); font-weight: 600; }
+.hp-ocr-status:empty { display: none; }
+.hp-ocr-status.is-ok { color: var(--lumo-success-text-color); }
+.hp-ocr-status.is-error { color: var(--lumo-error-text-color); }
+
+/* one class per row, with a thin line between classes */
+.hp-class { padding: var(--lumo-space-xs) 0; border-bottom: 1px solid var(--lumo-contrast-10pct); }
+.hp-class:last-child { border-bottom: 0; }
+.hp-remove { min-width: 40px; min-height: 40px; color: var(--lumo-secondary-text-color); }
+
+/* the main button first; "Clear my schedule" pushed to the far end, away from it */
+.hp-buttons { margin-top: var(--lumo-space-s); }
+.hp-forget { margin-left: auto; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .hp-today { animation: none; }
+    .hp-lots vaadin-button { transition: none; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+    .hp-page { padding: var(--lumo-space-s); }
+    .hp-logo { height: 44px; }
+    .hp-title { font-size: var(--lumo-font-size-xxl); }
+    .hp-today { padding: var(--lumo-space-m) var(--lumo-space-s); }
+    .hp-today .hp-map { aspect-ratio: 4 / 5; max-height: 70vh; }
+    .hp-today h2.hp-headline { font-size: var(--lumo-font-size-xl); }
+    .hp-sub { font-size: var(--lumo-font-size-m); }
+    .hp-map-tools { top: auto; bottom: 10px; flex-direction: row; }
+    .hp-lots vaadin-button { flex: 1 1 100%; }
+    .hp-box { padding: var(--lumo-space-xs) var(--lumo-space-s); }
+    .hp-class vaadin-combo-box { flex: 1 1 100%; }
+    .hp-class vaadin-time-picker { flex: 1 1 7em; min-width: 7em; }   /* the two times and the bin share one line */
+    .hp-buttons vaadin-button { flex: 1 1 100%; }
+    .hp-forget { margin-left: 0; }
+}

@@ -1,0 +1,101 @@
+/* HillPark campus map: colors, the map frame, lots, routes, buildings and bus stops. */
+html {
+    --hp-cardinal: #9d2235;
+    --hp-cardinal-dark: #6e1724;
+    --hp-ink: #1d2430;
+    --hp-line: #e7e3dd;
+    --hp-ok: #4f7d33;
+    --hp-route: #2563eb;
+    --hp-bus: #0f766e;
+}
+/* dark mode: lighter route, bus and lot colors so they read on the dark map */
+html[theme~="dark"] {
+    --hp-line: rgba(255, 248, 248, 0.14);
+    --hp-ok: #6aa84a;
+    --hp-route: #60a5fa;
+    --hp-bus: #2dd4bf;
+}
+
+.hp-map {
+    position: relative; border: 1px solid var(--hp-line); border-radius: 12px; overflow: hidden;
+    background: #f2f1ee; aspect-ratio: 16 / 10; max-height: min(58vh, 560px); width: 100%;
+}
+.hp-map-canvas, .hp-svg { width: 100%; height: 100%; display: block; }
+.hp-svg { touch-action: pan-y; cursor: grab; user-select: none; }
+.hp-svg.is-dragging { cursor: grabbing; }
+.hp-map-tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.hp-map-tools vaadin-button { background: rgba(255, 255, 255, 0.94); color: #1d2430; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+/* fingers need bigger buttons than a mouse */
+@media (pointer: coarse) { .hp-map-tools vaadin-button { min-width: 40px; height: 40px; } }
+
+/* the key in the top-left corner; the drive entries hide in bus mode and the bus entry shows */
+.hp-legend {
+    position: absolute; top: 8px; left: 8px; max-width: calc(100% - 70px); display: flex; flex-wrap: wrap; gap: 2px 10px;
+    padding: 4px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.92); color: #1d2430;
+    font-size: 11px; line-height: 1.5; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); pointer-events: none;
+}
+.hp-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.hp-legend .hp-key-bus { display: none; }
+.hp-map.is-bus .hp-legend .hp-key-bus { display: inline-flex; }
+.hp-map.is-bus .hp-legend .hp-key-drive { display: none; }
+.hp-sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; box-sizing: border-box; }
+.hp-sw-pick { background: rgba(157, 34, 53, 0.5); border: 2px solid var(--hp-cardinal); }
+.hp-sw-ok { background: rgba(79, 125, 51, 0.5); border: 1px solid #3e6528; }
+.hp-sw-no { background: rgba(155, 152, 144, 0.22); border: 1px dashed #77736b; }
+.hp-sw-line { height: 4px; width: 14px; border-radius: 2px; }
+.hp-sw-walk { background: var(--hp-route); }
+.hp-sw-bus { background: var(--hp-bus-line, var(--hp-bus)); }
+
+/* lots: green = your permit works, cardinal = the day's top picks, gray dashed = not for your permit */
+.hp-lot { stroke-width: 1.2px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill 0.35s, fill-opacity 0.35s; }
+.hp-lot.is-no { fill: #9b9890; fill-opacity: 0.2; stroke: #77736b; stroke-opacity: 0.4; stroke-dasharray: 3 2; }
+.hp-lot.is-ok { fill: var(--hp-ok); fill-opacity: 0.5; stroke: #3e6528; }
+.hp-lot.is-pick { fill: var(--hp-cardinal); fill-opacity: 0.5; stroke: var(--hp-cardinal); stroke-width: 2px; }
+.hp-lot.is-sel { fill: var(--hp-cardinal); fill-opacity: 0.88; stroke: #fff; stroke-width: 2.5px; }
+.hp-lot:hover { fill-opacity: 0.8; }
+.hp-lot:active { fill-opacity: 0.9; }
+.hp-route { fill: none; stroke: var(--hp-route); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 0; }
+/* the walk back from the last class: dotted, so it's not told apart by fading alone */
+.hp-route-back { opacity: 0.8; stroke-dasharray: 0.1 2.2; }
+.hp-bldg rect { fill: var(--hp-ink); stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.hp-bldg text { font-family: var(--lumo-font-family); font-weight: 700; text-anchor: middle; pointer-events: none; }
+.hp-bldg-n { fill: #fff; }
+.hp-bldg-l { fill: var(--hp-ink); paint-order: stroke; stroke: #fff; stroke-linejoin: round; }
+.hp-badge { cursor: pointer; }
+.hp-badge circle { fill: #fff; stroke: var(--hp-cardinal); stroke-width: 2.5px; vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
+.hp-badge text { fill: var(--hp-cardinal); font-family: var(--lumo-font-family); font-weight: 800; text-anchor: middle; pointer-events: none; }
+.hp-badge.is-sel circle { fill: var(--hp-cardinal); stroke: #fff; stroke-width: 3px; }
+.hp-badge.is-sel text { fill: #fff; }
+
+.hp-bus { fill: none; stroke: var(--hp-bus); stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.9; }
+.hp-stop circle { fill: #fff; stroke: var(--hp-bus); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.hp-stop text { fill: var(--hp-bus); font-family: var(--lumo-font-family); font-weight: 700; paint-order: stroke; stroke: #fff; stroke-linejoin: round; pointer-events: none; }
+.hp-stop-back { opacity: 0.6; }
+
+/* ---------- dark mode map ----------
+   The base map is an <image>, so CSS can't recolor what's inside it. A filter on that image alone turns it dark
+   (invert, then hue-rotate puts the greens and blues back); the overlay with the lots and routes is untouched
+   and gets its own dark colors below. */
+html[theme~="dark"] .hp-map { background: #1b1a1f; }
+html[theme~="dark"] .hp-svg > image { filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.85); }
+html[theme~="dark"] .hp-map-tools vaadin-button,
+html[theme~="dark"] .hp-legend { background: rgba(23, 21, 26, 0.92); color: #fff8f8; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+html[theme~="dark"] .hp-lot.is-ok { stroke: #7fb85a; fill-opacity: 0.42; }
+html[theme~="dark"] .hp-lot.is-pick { fill: #e05a70; fill-opacity: 0.42; stroke: #f0899a; }
+html[theme~="dark"] .hp-lot.is-sel { fill: #c43a50; fill-opacity: 0.88; stroke: #fff; }
+html[theme~="dark"] .hp-lot.is-no { fill: #8d8a94; fill-opacity: 0.16; stroke: #8d8a94; stroke-opacity: 0.4; }
+html[theme~="dark"] .hp-sw-pick { background: rgba(224, 90, 112, 0.42); border-color: #f0899a; }
+html[theme~="dark"] .hp-sw-ok { background: rgba(106, 168, 74, 0.42); border-color: #7fb85a; }
+html[theme~="dark"] .hp-sw-no { border-color: #8d8a94; }
+html[theme~="dark"] .hp-bldg rect { fill: #f3eef0; stroke: #17151a; }
+html[theme~="dark"] .hp-bldg-n { fill: #17151a; }
+html[theme~="dark"] .hp-bldg-l { fill: #f3eef0; stroke: #17151a; }
+html[theme~="dark"] .hp-badge circle { fill: #17151a; stroke: #f0899a; }
+html[theme~="dark"] .hp-badge text { fill: #f0899a; }
+html[theme~="dark"] .hp-badge.is-sel circle { fill: #c43a50; stroke: #fff; }
+html[theme~="dark"] .hp-badge.is-sel text { fill: #fff; }
+html[theme~="dark"] .hp-stop circle { fill: #17151a; }
+html[theme~="dark"] .hp-stop text { stroke: #17151a; }
+
+@media (prefers-reduced-motion: reduce) { .hp-lot { transition: none; } }
